@@ -11,7 +11,7 @@ The following are the steps to set up Lib Jitsi Meet on Linux. The same instruct
 5. Enter _~workspace/lib-jitsi-meet_ and run `npm install`. 
 6. You can make a small change in the code to see if you are correctly using your own version. Let’s edit _Chatroom.js_ in _lib-jtisi-meet/modules/xmpp/_. On line 942 (may vary), we can do something like:
 
-```
+```JavaScript
 if (txt) {
 
     const realTxt = txt + ' and this is my first change!';
