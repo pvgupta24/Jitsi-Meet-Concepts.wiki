@@ -9,4 +9,5 @@ The following are the steps to set up Lib Jitsi Meet on Linux. The same instruct
 3. Clone your forked lib-jitsi-meet GitHub repository by running `git clone <lib_jitsi_meet_fork_uri>`, where <lib_jitsi_meet_fork_uri> is the uri needed to clone this repository.
 4. Install [nodejs](https://nodejs.org/en/) and [npm](https://www.npmjs.com/) by typing `sudo apt-get install nodejs` and `sudo apt-get install npm` in terminal.
 5. Enter _~workspace/lib-jitsi-meet_ and run `npm install`. 
-6. You can make a small change in the code to see if you are correctly using your own version. Let’s edit _Chatroom.js_ in _lib-jtisi-meet/modules/xmpp/_. On line 942 (may vary), we can do something like:
+6. To run the server: `make dev`
+7. Connect to https://localhost:8080
