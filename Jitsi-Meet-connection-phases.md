@@ -16,9 +16,11 @@ This includes loading of following files
 * bundle files
 
 > (TIME) index.html loaded:	 614.6999999982654
+
 The time taken for the `index.html` to load on the browser.
 
 > (TIME) Sending external connect XHR:	 619.299999998475
+
 The time at which the `AJAX request` is sent to the webservice for creating the `BOSH sessions` on the server machine where the XMPP server is also deployed. This provides for a faster way for creating a BOSH session and attaching the client with the connection which was opened on the server and whose configuration (jid, rid, sid and password) was attached with the Strophe.
 
 > [react/index.web.js] <HTMLDocument.<anonymous>>:  (TIME) document ready:	 1213.8000000013562
