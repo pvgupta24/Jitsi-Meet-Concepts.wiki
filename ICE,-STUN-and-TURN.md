@@ -27,3 +27,11 @@ In the case of asymmetric NAT, ICE will use a STUN (Session Traversal Utilities 
 If a STUN server cannot establish the connection, ICE can turn to TURN. Traversal Using Relay NAT (TURN) is an extension to STUN that allows media traversal over a NAT that does not do the “consistent hole punch” required by STUN traffic. TURN servers are often used in the case of a symmetric NAT. Unlike STUN, a TURN server remains in the media path after the connection has been established. That is why the term “relay” is used to define TURN. A TURN server literally relays the media between the WebRTC peers. Clearly, not having to use TURN is desirable, but not always possible.  Every WebRTC solution must be prepared to support both service types and engineered to handle the processing requirements placed upon the TURN server.
 
 ![TURN](https://www.avaya.com/blogs/wp-content/uploads/2014/08/turn1.jpg)
+
+### Why STUN doesn't work with a symmetric NAT
+While using STUN, the following steps usually take place
+1. Client connects to the STUN server at `stun_addr` through NAT device. The NAT device translates the source address to `natted_addr_1`
+2. STUN server tells client the address from which it received the connection, which is `natted_addr_1`
+3. Client contacts the server at `srv_addr` through the NAT device, and tells the external system to use `natted_addr_1` if it wants to reach the client
+4. External system sends something to the client using `natted_addr_1` <br>
+This will only work if the NAT device uses `natted_addr_1` for both the communication to the STUN server and the other external system. A symmetrical NAT device will use a different translation in steps 1 and 3 because the destination address of the traffic is different. Unfortunately, the server has been told to use `natted_addr_1` but packets from `srv_addr` destined to `natted_addr_1` will be rejected by the NAT device because of the NAT Address:Port restriction in-place.
