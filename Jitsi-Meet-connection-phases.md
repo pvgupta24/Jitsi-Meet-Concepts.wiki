@@ -1,5 +1,3 @@
-# Jitsi Meet connection phases
-
 ## Tools for analyzing the time taken by the different stages during initialization
 
 * We measured most of the things using the javascript clock (_window.performance.now()_) and the _network_ tab in the developer tools. 
