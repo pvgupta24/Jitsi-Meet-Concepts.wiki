@@ -1,7 +1,7 @@
 ## Tools for analyzing the time taken by the different stages during initialization
 
-* We measured most of the connection events and triggers using the javascript clock (_window.performance.now()_) and the _network_ tab in the browser developer tools which gives the relative time of trigger if the particular event with respect to the time of launching the application.
-* First time included estimating the time taken by different stages based on _(TIME)_ tagged logs of the different triggers in the conference.
+* We measured most of the connection events and triggers using the javascript clock (`window.performance.now()`) and the _network_ tab in the browser developer tools which gives the relative time of trigger if the particular event with respect to the time of launching the application.
+* First time included estimating the time taken by different stages based on `(TIME)` tagged logs of the different triggers in the conference.
 
 ## Understanding the codebase and the general flow
 
