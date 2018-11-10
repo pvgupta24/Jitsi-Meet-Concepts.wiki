@@ -52,4 +52,39 @@ WebRTC consists of these five stages:
 * Start signals - using a signalling protocol like XMPP
 * Find candidates - finding devices behind NAT using ICE(STUN/TURN) 
 * Negotiate media sessions - agree on the type of media to be communicated
-* Start WebRTC - start real time communication
+* Start RTCPeerConnection streams - start real time communication
+
+The **RTCPeerConnection API** is the heart of the peer-to-peer connection between each of the WebRTC enabled browsers or peers. The RTCPeerConnection interface represents a WebRTC connection between the local computer and a remote peer. It provides methods to connect to a remote peer, maintain and monitor the connection, and close the connection once it's no longer needed.
+
+`RTCPeerConnection` contains a property called `iceConnectionState` which returns the state of the ICE agent associated with the `RTCPeerConnection` which is an enum of type `RTCIceConnectionState`. The RTCIceConnectionState enum defines the string constants used to describe the current state of the ICE agent and its connection to the ICE server (that is, the STUN or TURN server). These are the possible string constants.
+* **new** − the ICE agent is waiting for remote candidates or gathering addresses
+* **checking** − the ICE agent has been given one or more remote candidates and is checking pairs of local and remote candidates against one another to try to find a compatible match, but has not yet found a pair which will allow the peer connection to be made. It's possible that gathering of candidates is also still underway.
+* **connected** − a usable pairing of local and remote candidates has been found for all components of the connection, and the connection has been established. It's possible that gathering is still underway, and it's also possible that the ICE agent is still checking candidates against one another looking for a better connection to use.
+* **completed** − the ICE agent has finished gathering candidates, has checked all pairs against one another, and has found a connection for all components.
+* **failed** − the ICE agent has checked all the remote candidates but didn't find a match for at least one component.
+* **disconnected** − at least one component is no longer alive.
+* **closed** − the ICE agent is closed.
+
+An `iceconnectionstatechange` event is sent to an `RTCPeerConnection` object when the state of its ICE connection changes. The new ICE connection state is available in the object's `iceConnectionState` property.
+
+The `RTCPeerConnection.oniceconnectionstatechange` property is an event handler which specifies a function to be called when the `iceconnectionstatechange` event is fired on an `RTCPeerConnection` instance. 
+
+> <i.peerconnection.oniceconnectionstatechange>:  (TIME) ICE checking P2P? false:	 32246.09999999666
+
+The ICE agent has remote candidates, but it has not found a connection yet. The connection is not peer-to-peer.
+
+> <i.peerconnection.oniceconnectionstatechange>:  (TIME) ICE connected P2P? false:	 33492.69999999888
+
+The ICE agent has found a usable connection, but is still checking more remote candidates for better connection. The connection is not peer-to-peer.
+
+> <i.peerconnection.oniceconnectionstatechange>:  (TIME) ICE checking P2P? true:	 36942.49999999738
+
+The ICE agent has remote candidates, but it has not found a connection yet. The connection is peer-to-peer.
+
+> <i.peerconnection.oniceconnectionstatechange>:  (TIME) ICE connected P2P? true:	 37573.199999998906
+
+The ICE agent has found a usable connection, but is still checking more remote candidates for better connection. The connection is peer-to-peer.
+
+> <i.peerconnection.oniceconnectionstatechange>:  (TIME) ICE completed P2P? true:	 53226.39999999956
+
+The ICE agent has found a usable connection and stopped testing remote candidates. The connection is peer-to-peer.
