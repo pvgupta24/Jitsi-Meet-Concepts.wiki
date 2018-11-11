@@ -19,3 +19,11 @@ Now that both the browsers know how to talk to each other, they must also agree 
 ### 5. Start using WebRTC 
 Once this has all been completed, the browsers can finally start streaming media to each other, either directly through their peer-to-peer connections or via any media relay gateway they have fallen back to using.
 
+## References
+* Getting Started with WebRTC by Rob Manson - Packt Publishing (2013)
+* https://www.innoarchitech.com/what-is-webrtc-and-how-does-it-work/
+* https://www.html5rocks.com/en/tutorials/webrtc/basics/
+* https://www.html5rocks.com/en/tutorials/webrtc/infrastructure/
+* https://developer.mozilla.org/en-US/docs/Web/API/WebRTC_API/Connectivity
+* https://bloggeek.me/how-webrtc-works/
+
