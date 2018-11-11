@@ -14,3 +14,13 @@ The process is as follows.
 
 Servers may expose discovery information using host-meta documents,and clients may use such information to determine the WebSocket endpoint for a server.
 
+## Security Considerations
+The WebSocket binding for XMPP differs in several respects from the TCP binding.
+1. The method for discovering a connection endpoint uses Web-host Metadata files retrieved via HTTPS from a URL at the XMPP service domain.  From a security standpoint, this is functionally equivalent to resolution via DNS SRV records (and still relies on the DNS for resolution of the XMPP source domain).
+2. The method for authenticating a connection endpoint uses TLS as in the TCP binding. The delegation from the XMPP service domain to the connection endpoint address (if any) is accomplished via the discovery method described previously. Thus, the connection endpoint is still authenticated, and the delegation is secure as long as the Web-host Metadata file is retrieved via HTTPS.
+3. The framing method sends one top-level XML element per WebSocket message, instead of using streaming XML as in the TCP binding. However, the framing method has no impact on the security properties of an XMPP session (e.g., end-to-end encryption of XML stanzas can be accomplished just as easily with WebSocket framing as with streaming XML).
+4. In all other respects, the WebSocket binding does not differ from the TCP binding and thus, does not modify the security properties of the protocol.
+
+## References
+
+* https://tools.ietf.org/html/rfc7395#section-3.9
