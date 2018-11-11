@@ -34,3 +34,9 @@ The basic unit of communication in XMPP is called **stanza**. There are three po
 
 3. **IQ stanza**<br>
     The IQ(Info/Query) stanza is used to get some information from the server (info about the server or its registered clients) or to apply some settings to the server.
+
+## References
+
+* http://www.blikoontech.com/xmpp/xmpp-a-soft-friendly-introduction
+* https://xmpp.org/about/technology-overview.html
+* https://tools.ietf.org/html/rfc6120
