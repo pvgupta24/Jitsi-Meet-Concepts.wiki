@@ -1,4 +1,4 @@
-### Discovering the WebSocket Connection Method
+## Discovering the WebSocket Connection Method
 
 The procedure used for connecting to an XMPP server in TCP binding is to discover the TCP/IP address and port of the server using Domain Name System service (DNS SRV) records. However, web browsers and other WebSocket-capable software applications typically cannot obtain such information from the DNS. An alternative way is needed for the client to discover information about the server's connection methods. The alternative lookup process uses **Web-host Metadata** [RFC6415] and **Web Linking** [RFC5988]. Conceptually, the host-meta lookup process used for the WebSocket binding is analogous to the DNS SRV lookup process used for the TCP binding.
 The process is as follows.
