@@ -44,6 +44,100 @@ WebSocket connection established
              version="1.0" />
 ```
 
+## XMPP Framing
+ The framing method for the binding of XMPP to WebSocket differs from
+   the framing method for the TCP binding, in
+   particular, the WebSocket binding adopts the message framing provided
+   by WebSocket to delineate the stream open and close headers, stanzas,
+   and other top-level stream elements.
+
+### Framed XML Stream
+The start of a framed XML stream is marked by the use of an opening
+   "stream header", which is an <open/> element with the appropriate
+   attributes and namespace declarations.
+The attributes of the <open/> element are the same as those of the
+   <stream/> element defined for the 'http://etherx.jabber.org/streams'
+   namespace [RFC6120] and with the same semantics and restrictions.
+   The end of a framed XML stream is denoted by the closing "stream
+   header", which is a <close/> element with its associated attributes
+   and namespace declarations.
+
+### Stream Frames
+The individual frames of a framed XML stream have a one-to-one
+   correspondence with WebSocket messages and MUST be parsable as
+   standalone XML documents, complete with all relevant namespace and
+   language declarations.
+
+Example of a WebSocket message that contains an independently
+   parsable XML document:
+```
+   <message xmlns="jabber:client" xml:lang="en">
+     <body>Every WebSocket message is parsable by itself.</body>
+   </message>
+```
+
+## Stream Initiation
+The first message sent after the WebSocket opening handshake MUST be
+   from the initiating entity and MUST be an <open/> element qualified
+   by the 'urn:ietf:params:xml:ns:xmpp-framing' namespace.
+ An example of a successful stream initiation exchange:
+```
+   C:  <open xmlns="urn:ietf:params:xml:ns:xmpp-framing"
+             to="example.com"
+             version="1.0" />
+
+   S:  <open xmlns="urn:ietf:params:xml:ns:xmpp-framing"
+             from="example.com"
+             id="++TR84Sm6A3hnt3Q065SnAbbk3Y="
+             xml:lang="en"
+             version="1.0" />
+```
+   Clients MUST NOT multiplex XMPP streams over the same WebSocket.
+
+## Stream Errors
+
+   Stream-level errors in XMPP are fatal.  Should such an error occur,
+   the server MUST send the stream error as a complete element in a
+   message to the client.
+   If the error occurs during the opening of a stream, the server MUST
+   send the initial open element response, followed by the stream-level
+   error in a second WebSocket message frame.  The server MUST then
+   close the connection.
+
+## Closing the Connection
+
+   The closing process for the XMPP subprotocol mirrors that of the XMPP
+   TCP binding, except that a
+   `<close/>` element is used instead of the ending `</stream:stream>` tag.
+An example of ending an XMPP-over-WebSocket session by first closing
+   the XMPP stream layer and then the WebSocket connection layer:
+```
+   Client                         (XMPP WSS)                      Server
+   |  |                                                             |  |
+   |  | <close xmlns="urn:ietf:params:xml:ns:xmpp-framing" />       |  |
+   |  |------------------------------------------------------------>|  |
+   |  |       <close xmlns="urn:ietf:params:xml:ns:xmpp-framing" /> |  |
+   |  |<------------------------------------------------------------|  |
+   |  |                                                             |  |
+   |  |                      (XMPP Stream Closed)                   |  |
+   |  +-------------------------------------------------------------+  |
+   |                                                                   |
+   | WS CLOSE FRAME                                                    |
+   |------------------------------------------------------------------>|
+   |                                                    WS CLOSE FRAME |
+   |<------------------------------------------------------------------|
+   |                                                                   |
+   |                         (Connection Closed)                       |
+   +-------------------------------------------------------------------+
+```
+If the WebSocket connection is closed or broken without the XMPP
+   stream having been closed first, then the XMPP stream is considered
+   implicitly closed and the XMPP session ended, however, if the use of
+   stream management resumption was negotiated, the
+   server SHOULD consider the XMPP session still alive for a period of
+   time based on server policy.
+
+
 ## Discovering the WebSocket Connection Method
 
 The procedure used for connecting to an XMPP server in TCP binding is to discover the TCP/IP address and port of the server using Domain Name System service (DNS SRV) records. However, web browsers and other WebSocket-capable software applications typically cannot obtain such information from the DNS. An alternative way is needed for the client to discover information about the server's connection methods. The alternative lookup process uses **Web-host Metadata** [RFC6415] and **Web Linking** [RFC5988]. Conceptually, the host-meta lookup process used for the WebSocket binding is analogous to the DNS SRV lookup process used for the TCP binding.
