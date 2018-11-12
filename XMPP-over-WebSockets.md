@@ -2,6 +2,48 @@
 Till date, applications using the Extensible Messaging and Presence Protocol (XMPP) on the Web have made use of Bidirectional-streams Over Synchronous HTTP (BOSH), an XMPP binding to HTTP. BOSH is based on the HTTP "long polling" technique, and it suffers from high transport overhead compared to XMPP's native binding to TCP. In addition, there are a number of other [known issues with long polling](https://github.com/pvgupta24/Jitsi-Meet-Optimization/wiki/HTTP-Long-Polling#drawbacks-of-using-http-long-polling) that have an impact on BOSH-based systems. The WebSocket protocol [RFC6455] exists to solve these kinds of problems and is a bidirectional protocol that provides a simple message-based framing layer, allowing for more robust and efficient communication in web applications. <br>
 The WebSocket protocol enables two-way communication between a client and a server, effectively emulating TCP at the application layer and, therefore, overcoming many of the problems with existing long-polling techniques for bidirectional HTTP.
 
+## Handshake
+
+   The XMPP subprotocol is used to transport XMPP over a WebSocket
+   connection. 
+   If a client receives a handshake response that does not include
+   'xmpp' in the 'Sec-WebSocket-Protocol' header, then an XMPP
+   subprotocol WebSocket connection was not established and the client
+   MUST close the WebSocket connection.
+
+   The following is an example of a WebSocket handshake, followed by
+   opening an XMPP stream:
+```
+   C:  GET /xmpp-websocket HTTP/1.1
+       Host: example.com
+       Upgrade: websocket
+       Connection: Upgrade
+       Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==
+       Origin: http://example.com
+       ...
+       Sec-WebSocket-Protocol: xmpp
+       Sec-WebSocket-Version: 13
+
+   S:  HTTP/1.1 101 Switching Protocols
+       Upgrade: websocket
+       Connection: Upgrade
+       ...
+       Sec-WebSocket-Accept: s3pPLMBiTxaQ9kYGzzhZRbK+xOo=
+       Sec-WebSocket-Protocol: xmpp
+```
+WebSocket connection established
+```
+   C:  <open xmlns="urn:ietf:params:xml:ns:xmpp-framing"
+             to="example.com"
+             version="1.0" />
+
+   S:  <open xmlns="urn:ietf:params:xml:ns:xmpp-framing"
+             from="example.com"
+             id="++TR84Sm6A3hnt3Q065SnAbbk3Y="
+             xml:lang="en"
+             version="1.0" />
+```
+
 ## Discovering the WebSocket Connection Method
 
 The procedure used for connecting to an XMPP server in TCP binding is to discover the TCP/IP address and port of the server using Domain Name System service (DNS SRV) records. However, web browsers and other WebSocket-capable software applications typically cannot obtain such information from the DNS. An alternative way is needed for the client to discover information about the server's connection methods. The alternative lookup process uses **Web-host Metadata** [RFC6415] and **Web Linking** [RFC5988]. Conceptually, the host-meta lookup process used for the WebSocket binding is analogous to the DNS SRV lookup process used for the TCP binding.
