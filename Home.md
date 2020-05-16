@@ -1,1 +1,1 @@
-Welcome to the Jitsi-Meet-Optimization wiki!
+Welcome to the Jitsi-Meet-Concepts wiki!
